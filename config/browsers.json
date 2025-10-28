@@ -6,7 +6,7 @@
         "image": "selenoid/vnc_firefox:125.0",
         "port": "4444",
         "tmpfs": {"/tmp": "size=512m"},
-        "path" : "/",
+        "path" : "/wd/hub",
         "volumes" : ["/from:/to:ro"],
         "vnc" : {"enabled": true},
         "env" : ["ENABLE_VNC=true", "SCREEN_WIDTH=1920", "SCREEN_HEIGHT=1080", "VNC_PASSWORD=secret"]
