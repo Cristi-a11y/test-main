@@ -15,8 +15,14 @@ public class Driver {
 
     static public WebDriver getAutoLocalDriver() {
         WebDriverManager.firefoxdriver().setup();
-        return new FirefoxDriver();
+
+        FirefoxOptions options = new FirefoxOptions();
+        options.setBinary("/usr/bin/firefox");
+//        options.addArguments("--remote-allow-origins=*");
+
+        return new FirefoxDriver(options);
     }
+
 
     static public WebDriver getLocalDriver() {
         System.setProperty("webdriver.gecko.driver", "E:\\ceiti\\webdriver\\geckodriver.exe");

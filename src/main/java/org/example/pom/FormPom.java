@@ -1,11 +1,13 @@
 package org.example.pom;
 
-import org.openqa.selenium.JavascriptExecutor;
-import org.openqa.selenium.Keys;
-import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.WebElement;
+import org.junit.rules.Timeout;
+import org.openqa.selenium.*;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.PageFactory;
+import org.openqa.selenium.support.ui.FluentWait;
+import org.openqa.selenium.support.ui.Wait;
+
+import java.time.Duration;
 
 public class FormPom {
 
@@ -33,11 +35,17 @@ public class FormPom {
     @FindBy(xpath = "//input[@id='subjectsInput']")
     WebElement subjects;
 
-    @FindBy(xpath = "//label[@for='hobbies-checkbox-1']")
-    WebElement hobbies;
+    @FindBy(id = "react-select-3-input")
+    WebElement stateInput;
+
+    @FindBy(id = "react-select-4-input")
+    WebElement cityInput;
 
     @FindBy(id = "currentAddress")
     WebElement currentAddress;
+
+    @FindBy(id = "submit")
+    WebElement submit;
 
     public FormPom(WebDriver driver){
         this.driver = driver;
@@ -74,19 +82,51 @@ public class FormPom {
 
     public void setSubjects(String subjectsParam){
         subjects.clear();
-        subjects.sendKeys(Keys.CONTROL, "a");
+//        subjects.sendKeys(Keys.CONTROL, "a");
         subjects.sendKeys(subjectsParam);
         subjects.sendKeys(Keys.ENTER);
     }
 
     public void setHobbies(){
-        hobbies.click();
+        WebElement label = driver.findElement(By.xpath("//label[@for='hobbies-checkbox-1']"));
+            label.click();
+    }
+
+    public void setState(String stateParam) {
+        try {
+            js.executeScript("arguments[0].scrollIntoView(true);", stateInput);
+            stateInput.sendKeys(stateParam);
+            stateInput.sendKeys(Keys.ENTER);
+        } catch (Exception e) {
+            WebElement container = driver.findElement(By.id("state"));
+            container.click();
+            stateInput.sendKeys(stateParam);
+            stateInput.sendKeys(Keys.ENTER);
+        }
+    }
+
+    public void setCity(String cityParam) {
+        try {
+            js.executeScript("arguments[0].scrollIntoView(true);", cityInput);
+            cityInput.sendKeys(cityParam);
+            cityInput.sendKeys(Keys.ENTER);
+        } catch (Exception e) {
+            WebElement container = driver.findElement(By.id("city"));
+            container.click();
+            cityInput.sendKeys(cityParam);
+            cityInput.sendKeys(Keys.ENTER);
+        }
     }
 
     public void setCurrentAddress(String currentAddressParam){
         currentAddress.clear();
         currentAddress.sendKeys(currentAddressParam);
     }
+
+    public void submit(){
+        submit.click();
+    }
+
     public void closeAdvert() {
         try {
             js.executeScript("var elem = document.evaluate(\"//*[@id='adplus-anchor']\", document, null, XPathResult.FIRST_ORDERED_NODE_TYPE, null).singleNodeValue;" +

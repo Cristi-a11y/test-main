@@ -16,6 +16,9 @@ public class FormTest {
     public static String DATE = "1 Oct 2000";
     public static String SUBJECT = "Maths";
     public static String TEXTAREA = "Some address text";
+    public static String STATE = "Rajasthan";
+    public static String CITY = "Jaipur";
+
 
     @BeforeAll
     public static void beforeTest() {
@@ -40,11 +43,17 @@ public class FormTest {
 
         form.setDateOfBirth(DATE);
 
+
         form.setCurrentAddress(TEXTAREA);
 
         form.setHobbies();
 
+        form.setState(STATE);
+
+        form.setCity(CITY);
+
         form.setSubjects(SUBJECT);
 
+        form.submit();
     }
 }
