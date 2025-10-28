@@ -22,7 +22,7 @@ jobs:
       - name: Pull selenoid container
         run: |
           # Pull the Docker images
-          docker pull selenoid/vnc_chrome:128.0
+          docker pull selenoid/vnc_firefox:128.0
           docker pull selenoid/video-recorder:latest-release
 
       - name: Run selenoid in Docker container
