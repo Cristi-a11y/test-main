@@ -33,7 +33,7 @@ public class Driver {
 
     public static RemoteWebDriver getRemoteDriver() {
         FirefoxOptions options = new FirefoxOptions();
-//        options.setCapability("browserVersion", "128.0");
+        options.setCapability("browserVersion", "128.0");
         options.setCapability("selenoid:options", new HashMap<String, Object>() {{
             put("name", "Test badge...");
 
@@ -50,10 +50,9 @@ public class Driver {
             put("headless", true);
         }});
         RemoteWebDriver remoteDriver = null;
-        String remoteUrl = System.getenv().getOrDefault("SELENIUM_REMOTE_URL", "http://127.0.0.1:4444/wd/hub");
         try {
             remoteDriver = new RemoteWebDriver(
-                    URI.create(remoteUrl).toURL(),
+                    URI.create("http://127.0.0.1:4444/wd/hub").toURL(),
                     options
             );
         } catch (MalformedURLException e) {
