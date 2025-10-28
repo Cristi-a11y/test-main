@@ -33,7 +33,7 @@ public class Driver {
 
     public static RemoteWebDriver getRemoteDriver() {
         FirefoxOptions options = new FirefoxOptions();
-//        options.setCapability("browserVersion", "128.0");
+        options.setCapability("browserVersion", "125.0");
         options.setCapability("selenoid:options", new HashMap<String, Object>() {{
             put("name", "Test badge...");
 
