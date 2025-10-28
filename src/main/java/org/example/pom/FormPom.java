@@ -1,13 +1,8 @@
 package org.example.pom;
 
-import org.junit.rules.Timeout;
 import org.openqa.selenium.*;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.PageFactory;
-import org.openqa.selenium.support.ui.FluentWait;
-import org.openqa.selenium.support.ui.Wait;
-
-import java.time.Duration;
 
 public class FormPom {
 
@@ -44,7 +39,7 @@ public class FormPom {
     @FindBy(id = "currentAddress")
     WebElement currentAddress;
 
-    @FindBy(id = "submit")
+    @FindBy(xpath = "//*[@id='submit']")
     WebElement submit;
 
     public FormPom(WebDriver driver){
@@ -81,10 +76,20 @@ public class FormPom {
     }
 
     public void setSubjects(String subjectsParam){
-        subjects.clear();
-//        subjects.sendKeys(Keys.CONTROL, "a");
-        subjects.sendKeys(subjectsParam);
-        subjects.sendKeys(Keys.ENTER);
+        try {
+            ((JavascriptExecutor)driver).executeScript("arguments[0].scrollIntoView(true);", subjects);
+            subjects.clear();
+            subjects.sendKeys(Keys.CONTROL, "a");
+
+            subjects.sendKeys(subjectsParam);
+            subjects.sendKeys(Keys.TAB);
+        } catch (ElementClickInterceptedException e) {
+            ((JavascriptExecutor)driver).executeScript("arguments[0].click();", subjects);
+            subjects.clear();
+            subjects.sendKeys(Keys.CONTROL, "a");
+            subjects.sendKeys(subjectsParam);
+            subjects.sendKeys(Keys.TAB);
+        }
     }
 
     public void setHobbies(){
@@ -124,7 +129,15 @@ public class FormPom {
     }
 
     public void submit(){
-        submit.click();
+//        js.executeScript("arguments[0].scrollIntoView(true);", submit);
+//        submit.click();
+
+        try {
+            ((JavascriptExecutor)driver).executeScript("arguments[0].scrollIntoView(true);", submit);
+            submit.click();
+        } catch (ElementClickInterceptedException e) {
+            ((JavascriptExecutor)driver).executeScript("arguments[0].click();", submit);
+        }
     }
 
     public void closeAdvert() {

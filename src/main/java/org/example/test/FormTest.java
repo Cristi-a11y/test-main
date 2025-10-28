@@ -5,12 +5,16 @@ import org.example.pom.FormPom;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.WebDriver;
+//import org.testng.annotations.BeforeAll;
+//import org.testng.annotations.BeforeClass;
+//import org.testng.annotations.AfterClass;
+//import org.testng.annotations.Test;
 
 public class FormTest {
     static WebDriver driver;
     public static String URL = "https://demoqa.com/automation-practice-form";
-    public static String FIRST_NAME = "VLAD";
-    public static String LAST_NAME = "VLAD2";
+    public static String FIRST_NAME = "Rosu";
+    public static String LAST_NAME = "Radic";
     public static String EMAIL = "name@example.com";
     public static String NUMBER = "1234567890";
     public static String DATE = "1 Oct 2000";
@@ -42,7 +46,6 @@ public class FormTest {
         form.setUserNumber(NUMBER);
 
         form.setDateOfBirth(DATE);
-
 
         form.setCurrentAddress(TEXTAREA);
 
