@@ -76,20 +76,12 @@ public class FormPom {
     }
 
     public void setSubjects(String subjectsParam){
-        try {
-            ((JavascriptExecutor)driver).executeScript("arguments[0].scrollIntoView(true);", subjects);
-            subjects.clear();
-            subjects.sendKeys(Keys.CONTROL, "a");
 
-            subjects.sendKeys(subjectsParam);
-            subjects.sendKeys(Keys.TAB);
-        } catch (ElementClickInterceptedException e) {
-            ((JavascriptExecutor)driver).executeScript("arguments[0].click();", subjects);
             subjects.clear();
             subjects.sendKeys(Keys.CONTROL, "a");
+            ((JavascriptExecutor)driver).executeScript("arguments[0].click();", subjects);
             subjects.sendKeys(subjectsParam);
-            subjects.sendKeys(Keys.TAB);
-        }
+            subjects.sendKeys(Keys.ENTER);
     }
 
     public void setHobbies(){
@@ -131,7 +123,6 @@ public class FormPom {
     public void submit(){
 //        js.executeScript("arguments[0].scrollIntoView(true);", submit);
 //        submit.click();
-
         try {
             ((JavascriptExecutor)driver).executeScript("arguments[0].scrollIntoView(true);", submit);
             submit.click();

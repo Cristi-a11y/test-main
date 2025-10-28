@@ -2,13 +2,13 @@ package org.example.test;
 
 import org.example.Driver;
 import org.example.pom.FormPom;
-import org.junit.jupiter.api.BeforeAll;
-import org.junit.jupiter.api.Test;
+//import org.junit.jupiter.api.BeforeAll;
+//import org.junit.jupiter.api.Test;
 import org.openqa.selenium.WebDriver;
 //import org.testng.annotations.BeforeAll;
-//import org.testng.annotations.BeforeClass;
-//import org.testng.annotations.AfterClass;
-//import org.testng.annotations.Test;
+import org.testng.annotations.BeforeClass;
+import org.testng.annotations.AfterClass;
+import org.testng.annotations.Test;
 
 public class FormTest {
     static WebDriver driver;
@@ -24,7 +24,7 @@ public class FormTest {
     public static String CITY = "Jaipur";
 
 
-    @BeforeAll
+    @BeforeClass
     public static void beforeTest() {
         driver = Driver.getRemoteDriver();
     }
@@ -34,29 +34,30 @@ public class FormTest {
         driver.get(URL);
         FormPom form = new FormPom(driver);
         form.closeAdvert();
-
+        System.out.println("Close advert&driver");
         form.setFirstName(FIRST_NAME);
-
+        System.out.println("Firstname");
         form.setLastName(LAST_NAME);
-
+        System.out.println("Lastname");
         form.setUserEmail(EMAIL);
-
+        System.out.println("email");
         form.setGender();
-
+        System.out.println("gender");
         form.setUserNumber(NUMBER);
-
+        System.out.println("phone number");
         form.setDateOfBirth(DATE);
-
+        System.out.println("birthday");
         form.setCurrentAddress(TEXTAREA);
-
+        System.out.println("address");
         form.setHobbies();
-
+        System.out.println("hobbies");
         form.setState(STATE);
-
+        System.out.println("state");
         form.setCity(CITY);
-
+        System.out.println("city");
         form.setSubjects(SUBJECT);
-
+        System.out.println("subject");
         form.submit();
+        System.out.println("submit");
     }
 }
