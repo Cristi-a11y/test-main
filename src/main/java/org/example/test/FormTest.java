@@ -26,7 +26,7 @@ public class FormTest {
 
     @BeforeAll
     public static void beforeTest() {
-        driver = Driver.getAutoLocalDriver();
+        driver = Driver.getRemoteDriver();
     }
 
     @Test
