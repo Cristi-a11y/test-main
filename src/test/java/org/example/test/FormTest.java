@@ -15,8 +15,8 @@ import org.testng.internal.thread.ThreadTimeoutException;
 public class FormTest {
     static WebDriver driver;
     public static String URL = "https://demoqa.com/automation-practice-form";
-    public static String FIRST_NAME = "Rosu";
-    public static String LAST_NAME = "Radic";
+    public static String FIRST_NAME = "Popovici";
+    public static String LAST_NAME = "Cristian";
     public static String EMAIL = "name@example.com";
     public static String NUMBER = "1234567890";
     public static String DATE = "1 Oct 2000";
@@ -28,7 +28,7 @@ public class FormTest {
 
     @BeforeClass
     public static void beforeTest() {
-        driver = Driver.getRemoteDriver();
+        driver = Driver.getAutoLocalDriver();
     }
 
 
