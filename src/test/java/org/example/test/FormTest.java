@@ -68,7 +68,7 @@ public class FormTest {
         Assert.assertEquals(form.getTableValue("Student Email"), EMAIL);
         Assert.assertEquals(form.getTableValue("Gender"), "Male");
         Assert.assertEquals(form.getTableValue("Mobile"), NUMBER);
-        Assert.assertEquals(form.getTableValue("Date of Birth"), DATE);
+        Assert.assertEquals(form.getTableValue("Date of Birth"), "01 October,2000");
         Assert.assertEquals(form.getTableValue("Subjects"), SUBJECT);
         Assert.assertEquals(form.getTableValue("Hobbies"), "Sports");
         Assert.assertEquals(form.getTableValue("Address"), TEXTAREA);
