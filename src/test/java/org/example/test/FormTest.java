@@ -9,6 +9,7 @@ import org.openqa.selenium.WebDriver;
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.AfterClass;
 import org.testng.annotations.Test;
+import org.testng.internal.thread.ThreadTimeoutException;
 
 public class FormTest {
     static WebDriver driver;
@@ -29,8 +30,9 @@ public class FormTest {
         driver = Driver.getRemoteDriver();
     }
 
+
     @Test
-    public void formTest() {
+    public void formTest() throws InterruptedException {
         driver.get(URL);
         FormPom form = new FormPom(driver);
         form.closeAdvert();
@@ -58,6 +60,7 @@ public class FormTest {
         form.setSubjects(SUBJECT);
         System.out.println("subject");
         form.submit();
+        Thread.sleep(3000);
         System.out.println("submit");
     }
 }
