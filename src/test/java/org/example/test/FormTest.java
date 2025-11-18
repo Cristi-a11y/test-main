@@ -64,15 +64,25 @@ public class FormTest {
         Thread.sleep(3000);
         System.out.println("SUBMIT");
 
+        System.out.println("Asserts:::");
         Assert.assertEquals(form.getTableValue("Student Name"), FIRST_NAME + " " + LAST_NAME);
+        System.out.println("assert FIRSTNAME");
         Assert.assertEquals(form.getTableValue("Student Email"), EMAIL);
+        System.out.println("assert EMAIL");
         Assert.assertEquals(form.getTableValue("Gender"), "Male");
+        System.out.println("assert GENDER");
         Assert.assertEquals(form.getTableValue("Mobile"), NUMBER);
+        System.out.println("assert MOBILE");
         Assert.assertEquals(form.getTableValue("Date of Birth"), "01 October,2000");
+        System.out.println("assert BIRTH");
         Assert.assertEquals(form.getTableValue("Subjects"), SUBJECT);
+        System.out.println("assert SUBJECT");
         Assert.assertEquals(form.getTableValue("Hobbies"), "Sports");
+        System.out.println("assert HOBBIES");
         Assert.assertEquals(form.getTableValue("Address"), TEXTAREA);
+        System.out.println("assert ADDRESS");
         Assert.assertEquals(form.getTableValue("State and City"), STATE + " " + CITY);
+        System.out.println("assert STATE AND CITY");
 
         System.out.println("Asserts !");
     }

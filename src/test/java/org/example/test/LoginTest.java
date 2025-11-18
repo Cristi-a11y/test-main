@@ -1,7 +1,10 @@
 package org.example.test;
 
+import org.example.Driver;
 import org.example.pom.LoginPom;
+import org.openqa.selenium.WebDriver;
 import org.testng.Assert;
+import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Test;
 
 public class LoginTest extends Basic{

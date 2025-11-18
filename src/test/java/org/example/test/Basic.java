@@ -13,10 +13,4 @@ public class Basic {
         driver = Driver.getRemoteDriver();
         driver.manage().window().maximize();
     }
-
-
-    @BeforeClass
-    public static void afterTest() {
-        driver.quit();
-    }
 }
