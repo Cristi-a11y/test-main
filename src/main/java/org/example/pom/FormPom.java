@@ -131,6 +131,13 @@ public class FormPom {
         }
     }
 
+
+    public String getTableValue(String label){
+        return driver.findElement(
+                By.xpath("//table//tr[td[text()='" + label + "']]/td[2]")
+        ).getText();
+    }
+
     public void closeAdvert() {
         try {
             js.executeScript("var elem = document.evaluate(\"//*[@id='adplus-anchor']\", document, null, XPathResult.FIRST_ORDERED_NODE_TYPE, null).singleNodeValue;" +

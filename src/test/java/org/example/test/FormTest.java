@@ -6,6 +6,7 @@ import org.example.pom.FormPom;
 //import org.junit.jupiter.api.Test;
 import org.openqa.selenium.WebDriver;
 //import org.testng.annotations.BeforeAll;
+import org.testng.Assert;
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.AfterClass;
 import org.testng.annotations.Test;
@@ -61,6 +62,18 @@ public class FormTest {
         System.out.println("subject");
         form.submit();
         Thread.sleep(3000);
-        System.out.println("submit");
+        System.out.println("SUBMIT");
+
+        Assert.assertEquals(form.getTableValue("Student Name"), FIRST_NAME + " " + LAST_NAME);
+        Assert.assertEquals(form.getTableValue("Student Email"), EMAIL);
+        Assert.assertEquals(form.getTableValue("Gender"), "Male");
+        Assert.assertEquals(form.getTableValue("Mobile"), NUMBER);
+        Assert.assertEquals(form.getTableValue("Date of Birth"), DATE);
+        Assert.assertEquals(form.getTableValue("Subjects"), SUBJECT);
+        Assert.assertEquals(form.getTableValue("Hobbies"), "Sports");
+        Assert.assertEquals(form.getTableValue("Address"), TEXTAREA);
+        Assert.assertEquals(form.getTableValue("State and City"), STATE + " " + CITY);
+
+        System.out.println("Asserts !");
     }
 }
